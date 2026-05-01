@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pydantic-settings
+httpx
+langgraph
+langchain
+langchain-openai
+langsmith
+pymongo
+chromadb
+reportlab
+openai
+openai-agents
+pytest
+pytest-asyncio
