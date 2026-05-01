@@ -321,11 +321,17 @@ function ProgressBar({ events, loading }) {
     "pdf_generator_agent"
   ];
 
-  const completedAgents = events
-    .filter(event => event.status === "completed")
-    .map(event => event.agent);
+  // Get unique completed agents to avoid duplicates
+  const completedAgents = [
+    ...new Set(
+      events
+        .filter(event => event.status === "completed")
+        .map(event => event.agent)
+        .filter(agent => agentSteps.includes(agent))
+    )
+  ];
 
-  const progressPercentage = (completedAgents.length / agentSteps.length) * 100;
+  const progressPercentage = Math.min((completedAgents.length / agentSteps.length) * 100, 100);
 
   if (!loading && events.length === 0) {
     return null;
